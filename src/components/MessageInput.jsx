@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Send, Mic, Paperclip } from "lucide-react";
+import { Send } from "lucide-react";
 
 function MessageInput({ onSend, disabled, theme, currentTheme }) {
   const [text, setText] = useState("");
@@ -29,19 +29,18 @@ function MessageInput({ onSend, disabled, theme, currentTheme }) {
   }, [text]);
 
   const placeholder =
-    "Ask me about weather conditions, forecasts, or climate patterns...";
+    "Ask anything about the weather...";
 
   return (
     <div
       className={`border-t p-6 transition-all duration-500 ${currentTheme.border.primary} ${currentTheme.background.card} backdrop-blur-sm relative overflow-hidden`}
     >
-      {/* Background decoration */}
       <div
         className={`absolute inset-0 ${
           isFocused
             ? theme === "light"
-              ? "bg-gradient-to-r from-blue-50/50 via-transparent to-blue-50/50"
-              : "bg-gradient-to-r from-blue-900/20 via-transparent to-blue-900/20"
+              ? "bg-gradient-to-r from-blue-100/30 via-transparent to-blue-100/30"
+              : "bg-gradient-to-r from-sky-900/20 via-transparent to-sky-900/20"
             : "bg-transparent"
         } transition-all duration-500`}
       />
@@ -56,7 +55,6 @@ function MessageInput({ onSend, disabled, theme, currentTheme }) {
               : `${currentTheme.border.primary} ${currentTheme.shadow.sm} hover:${currentTheme.border.hover}`
           }`}
         >
-          {/* Text Input */}
           <div className="flex-1">
             <textarea
               ref={textareaRef}
@@ -80,18 +78,16 @@ function MessageInput({ onSend, disabled, theme, currentTheme }) {
             />
           </div>
 
-          {/* Send Button */}
           <button
             onClick={handleSend}
             disabled={disabled || text.trim() === ""}
             className={`relative p-3 rounded-xl transition-all duration-300 group ${
               disabled || text.trim() === ""
                 ? `${currentTheme.background.primary} ${currentTheme.text.muted} cursor-not-allowed`
-                : "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white hover:scale-110 active:scale-95 shadow-lg hover:shadow-xl"
+                : "bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white hover:scale-110 active:scale-95 shadow-lg hover:shadow-xl"
             } overflow-hidden`}
             aria-label="Send message"
           >
-            {/* Button shine effect */}
             {!disabled && text.trim() !== "" && (
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
             )}
@@ -99,27 +95,6 @@ function MessageInput({ onSend, disabled, theme, currentTheme }) {
             <Send className="w-5 h-5 relative z-10" />
           </button>
         </div>
-
-        {/* Input suggestions */}
-        {text === "" && !isFocused && (
-          <div className="flex flex-wrap gap-2 mt-3">
-            {[
-              "Current weather",
-              "5-day forecast",
-              "Severe alerts",
-              "Weather maps",
-            ].map((suggestion, idx) => (
-              <button
-                key={idx}
-                onClick={() => setText(suggestion + " in ")}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${currentTheme.background.hover} ${currentTheme.text.muted} hover:${currentTheme.text.accent} hover:scale-105`}
-                disabled={disabled}
-              >
-                {suggestion}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );

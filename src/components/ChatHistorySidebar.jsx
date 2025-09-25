@@ -1,4 +1,4 @@
-import { History, X, FileText, Calendar, Download, Trash2, Edit3, Check, Plus, Search } from "lucide-react";
+import { History, X, FileText, Download, Trash2, Edit3, Check, Plus, Search } from "lucide-react";
 import { useState } from "react";
 
 function ChatHistorySidebar({
@@ -29,7 +29,7 @@ function ChatHistorySidebar({
     setNewTitle("");
   };
 
-  const filteredChats = chatHistory.filter(chat => 
+  const filteredChats = chatHistory.filter(chat =>
     chat.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     chat.messages.some(msg => msg.content.toLowerCase().includes(searchQuery.toLowerCase()))
   );
@@ -46,17 +46,14 @@ function ChatHistorySidebar({
       <div className={`fixed lg:relative top-0 left-0 h-full border-r z-50 transform transition-all duration-500 ease-in-out ${
         isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       } w-80 flex flex-col ${currentTheme.background.sidebar} ${currentTheme.border.primary} backdrop-blur-md ${currentTheme.shadow.lg}`}>
-        
-        {/* Enhanced Header */}
+
         <div className={`p-6 border-b flex items-center justify-between transition-all duration-300 ${currentTheme.border.primary} relative overflow-hidden`}>
-          
-          {/* Header background decoration */}
           <div className={`absolute inset-0 ${
-            theme === 'light' 
-              ? 'bg-gradient-to-br from-blue-50/50 to-transparent'
-              : 'bg-gradient-to-br from-blue-900/20 to-transparent'
+            theme === 'light'
+              ? 'bg-gradient-to-br from-blue-100/50 to-transparent'
+              : 'bg-gradient-to-br from-sky-900/20 to-transparent'
           }`} />
-          
+
           <div className="relative z-10 flex items-center space-x-3">
             <div className={`p-2.5 rounded-xl ${currentTheme.background.card} ${currentTheme.shadow.sm}`}>
               <History className={`w-5 h-5 ${currentTheme.text.accent}`} />
@@ -65,16 +62,15 @@ function ChatHistorySidebar({
               Chat History
             </h2>
           </div>
-          
-          <button 
-            onClick={onToggle} 
+
+          <button
+            onClick={onToggle}
             className={`lg:hidden p-2.5 rounded-xl transition-all duration-200 hover:scale-110 ${currentTheme.background.hover} ${currentTheme.text.secondary} hover:${currentTheme.text.primary} relative z-10`}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Enhanced Search Bar */}
         <div className="p-4">
           <div className={`relative flex items-center space-x-3 p-3 rounded-xl border transition-all duration-300 ${currentTheme.background.input} ${currentTheme.border.primary} focus-within:${currentTheme.border.focus} focus-within:${currentTheme.shadow.md}`}>
             <Search className={`w-4 h-4 ${currentTheme.text.muted}`} />
@@ -84,29 +80,25 @@ function ChatHistorySidebar({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search conversations..."
               className={`flex-1 bg-transparent border-none outline-none text-sm transition-colors duration-300 ${
-                theme === 'dark' 
-                  ? 'text-gray-200 placeholder-gray-400' 
-                  : 'text-gray-900 placeholder-gray-500'
+                theme === 'dark'
+                  ? 'text-slate-200 placeholder-slate-400'
+                  : 'text-slate-900 placeholder-slate-500'
               }`}
             />
           </div>
         </div>
 
-        {/* Enhanced New Chat Button */}
         <div className="px-4 pb-4">
           <button
             onClick={onNewChat}
-            className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3.5 px-4 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group relative overflow-hidden"
+            className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white py-3.5 px-4 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-[1.02] hover:shadow-lg group relative overflow-hidden"
           >
-            {/* Button shine effect */}
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
-            
             <Plus className="w-5 h-5 mr-2 relative z-10" />
             <span className="font-semibold relative z-10">New Weather Chat</span>
           </button>
         </div>
 
-        {/* Enhanced Chat List */}
         <div className="flex-1 overflow-y-auto px-4 pt-1 pb-4 space-y-3">
           {filteredChats.length === 0 ? (
             <div className={`text-center py-12 ${currentTheme.text.muted}`}>
@@ -122,18 +114,17 @@ function ChatHistorySidebar({
             </div>
           ) : (
             filteredChats.map((chat) => (
-              <div 
-                key={chat.id} 
-                onClick={() => onSelectChat(chat.id)} 
+              <div
+                key={chat.id}
+                onClick={() => onSelectChat(chat.id)}
                 className={`group border rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-[1.02] relative overflow-hidden ${
-                  currentChatId === chat.id 
+                  currentChatId === chat.id
                     ? `${currentTheme.border.focus} ${currentTheme.background.active} ${currentTheme.shadow.md}`
                     : `${currentTheme.border.primary} ${currentTheme.background.card} hover:${currentTheme.border.hover} hover:${currentTheme.shadow.md}`
                 }`}
               >
-                {/* Selection indicator */}
                 {currentChatId === chat.id && (
-                  <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-blue-600 rounded-r-full`} />
+                  <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-sky-500 to-blue-600 rounded-r-full`} />
                 )}
 
                 <div className="flex items-start justify-between">
@@ -148,11 +139,11 @@ function ChatHistorySidebar({
                           placeholder="Chat title..."
                           autoFocus
                         />
-                        <button 
+                        <button
                           onClick={(e) => {
                             e.stopPropagation();
                             saveTitle(chat.id);
-                          }} 
+                          }}
                           className={`p-2 transition-all duration-200 hover:scale-110 ${currentTheme.text.muted} hover:text-green-500`}
                         >
                           <Check className="w-4 h-4" />
@@ -163,9 +154,8 @@ function ChatHistorySidebar({
                         <div className="flex items-start justify-between mb-2">
                           <h3 className={`font-semibold text-sm truncate flex-1 pr-2 ${currentTheme.text.primary} group-hover:${currentTheme.text.accent} transition-colors duration-200`}>
                             {chat.title}
-                          </h3> 
+                          </h3>
                         </div>
-                        
                         <div className="flex items-center justify-between">
                           <div className={`text-xs ${currentTheme.text.muted} flex items-center`}>
                             <span>{chat.createdAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
@@ -183,7 +173,6 @@ function ChatHistorySidebar({
                     )}
                   </div>
 
-                  {/* Enhanced Action Buttons */}
                   <div className="flex space-x-1 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
                     {editingId !== chat.id && (
                       <button
@@ -201,7 +190,7 @@ function ChatHistorySidebar({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        onExportChat(chat);
+                        onExportChat(chat.id);
                       }}
                       className={`p-2 rounded-lg transition-all duration-200 hover:scale-110 ${currentTheme.background.hover} ${currentTheme.text.muted} hover:${currentTheme.text.accent}`}
                       title="Export as PDF"
@@ -225,8 +214,6 @@ function ChatHistorySidebar({
             ))
           )}
         </div>
-
-        {/* Enhanced Footer */}
         <div className={`p-4 border-t ${currentTheme.border.primary} ${currentTheme.background.card}`}>
           <div className={`text-center text-xs ${currentTheme.text.muted} space-y-1`}>
             <p>Weather Chat Assistant</p>

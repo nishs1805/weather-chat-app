@@ -10,84 +10,72 @@ export const useTheme = () => {
   return context;
 };
 
-// Enhanced theme configuration
+// New "Slate & Cyan" Theme
 export const themes = {
   light: {
     name: 'light',
     background: {
-      primary: 'bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100',
+      primary: 'bg-slate-200',
       secondary: 'bg-white/80 backdrop-blur-sm',
       card: 'bg-white/90 backdrop-blur-sm',
       sidebar: 'bg-white/95 backdrop-blur-md',
-      header: 'bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600',
-      input: 'bg-white/80',
-      hover: 'hover:bg-blue-50/80',
-      active: 'bg-blue-100/80'
+      input: 'bg-slate-100/80',
+      hover: 'hover:bg-slate-300/40',
+      active: 'bg-cyan-100/60'
     },
     text: {
-      primary: 'text-gray-900',
-      secondary: 'text-gray-700',
-      muted: 'text-gray-500',
-      accent: 'text-blue-600',
+      primary: 'text-slate-900',
+      secondary: 'text-slate-600',
+      muted: 'text-slate-500',
+      accent: 'text-cyan-600',
       inverse: 'text-white',
-      headerSecondary: 'text-blue-100'
     },
     border: {
-      primary: 'border-gray-200/60',
-      secondary: 'border-blue-200/40',
-      focus: 'border-blue-400',
-      hover: 'border-blue-300'
+      primary: 'border-slate-300/70',
+      focus: 'border-cyan-500',
+      hover: 'border-slate-400/50'
     },
     shadow: {
       sm: 'shadow-sm',
-      md: 'shadow-md shadow-blue-100/50',
-      lg: 'shadow-lg shadow-blue-200/30',
-      xl: 'shadow-xl shadow-blue-300/20'
+      md: 'shadow-md shadow-slate-300/50',
+      lg: 'shadow-lg shadow-slate-400/30',
     },
     message: {
-      user: 'bg-gradient-to-br from-blue-500 to-blue-600 text-white',
-      agent: 'bg-white/90 backdrop-blur-sm text-gray-800 border border-gray-200/60',
-      userTime: 'text-blue-100',
-      agentTime: 'text-gray-500'
+      user: 'bg-gradient-to-br from-cyan-500 to-cyan-600 text-white',
+      agent: 'bg-slate-200 text-slate-800 border border-slate-300/60',
     }
   },
   dark: {
     name: 'dark',
     background: {
-      primary: 'bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800',
-      secondary: 'bg-gray-800/90 backdrop-blur-sm',
-      card: 'bg-gray-800/95 backdrop-blur-sm',
-      sidebar: 'bg-gray-800/98 backdrop-blur-md',
-      header: 'bg-gradient-to-r from-gray-700 via-gray-800 to-slate-800',
-      input: 'bg-gray-700/80',
-      hover: 'hover:bg-gray-700/60',
-      active: 'bg-gray-700/80'
+      primary: 'bg-slate-900',
+      secondary: 'bg-slate-800/50 backdrop-blur-sm',
+      card: 'bg-slate-800/80 backdrop-blur-sm',
+      sidebar: 'bg-slate-800/90 backdrop-blur-md',
+      input: 'bg-slate-700/50',
+      hover: 'hover:bg-slate-700/50',
+      active: 'bg-cyan-900/40'
     },
     text: {
-      primary: 'text-gray-100',
-      secondary: 'text-gray-300',
-      muted: 'text-gray-400',
-      accent: 'text-blue-400',
-      inverse: 'text-gray-900',
-      headerSecondary: 'text-gray-300'
+      primary: 'text-slate-100',
+      secondary: 'text-slate-300',
+      muted: 'text-slate-400',
+      accent: 'text-cyan-400',
+      inverse: 'text-slate-900',
     },
     border: {
-      primary: 'border-gray-700/60',
-      secondary: 'border-gray-600/40',
-      focus: 'border-blue-500',
-      hover: 'border-gray-600'
+      primary: 'border-slate-700/80',
+      focus: 'border-cyan-500',
+      hover: 'border-slate-600'
     },
     shadow: {
-      sm: 'shadow-sm shadow-black/20',
-      md: 'shadow-md shadow-black/30',
-      lg: 'shadow-lg shadow-black/40',
-      xl: 'shadow-xl shadow-black/50'
+      sm: 'shadow-sm shadow-black/30',
+      md: 'shadow-md shadow-black/40',
+      lg: 'shadow-lg shadow-black/50',
     },
     message: {
-      user: 'bg-gradient-to-br from-blue-600 to-blue-700 text-white',
-      agent: 'bg-gray-700/90 backdrop-blur-sm text-gray-200 border border-gray-600/60',
-      userTime: 'text-blue-200',
-      agentTime: 'text-gray-400'
+      user: 'bg-gradient-to-br from-cyan-600 to-cyan-700 text-white',
+      agent: 'bg-slate-700 text-slate-200 border border-slate-600/60',
     }
   }
 };
@@ -110,17 +98,8 @@ export const ThemeProvider = ({ children }) => {
   const currentTheme = themes[theme];
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    
-    const metaThemeColor = document.querySelector("meta[name=theme-color]");
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", theme === 'dark' ? '#1f2937' : '#ffffff');
-    }
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(theme);
   }, [theme]);
 
   return (
