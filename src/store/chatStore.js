@@ -109,12 +109,11 @@ export const useChatStore = create((set, get) => ({
       }));
 
       try {
-        const response = await fetch('/api/api/agents/weatherAgent/stream', {
+        const response = await fetch('/api/weather', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': '*/*',
-            'x-mastra-dev-playground': 'true',
           },
           body: JSON.stringify({
             messages: [{ role: 'user', content: userMessage }],
